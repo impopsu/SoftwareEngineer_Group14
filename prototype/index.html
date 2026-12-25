@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f1" />
+    <title>GReady — ระบบเตรียมสอบ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="หน้าหลัก GReady">
+          <span class="brand-mark">G</span>
+          <span class="brand-copy"><strong>GREADY</strong><small>เตรียมสอบไปด้วยกัน</small></span>
+        </a>
+
+        <div class="side-label">เมนูหลัก</div>
+        <nav class="main-nav" aria-label="เมนูหลัก">
+          <button class="nav-link active" type="button" data-view="plan" aria-current="page">
+            <span class="nav-icon">☷</span><span>แผนอ่าน</span>
+          </button>
+          <button class="nav-link" type="button" data-view="notes">
+            <span class="nav-icon">▤</span><span>สมุดบันทึก</span>
+          </button>
+        </nav>
+
+        <div class="side-label side-label-spaced">เป้าหมายของคุณ</div>
+        <div class="exam-chip">
+          <span class="chip-dot"></span>
+          <span><strong>ข้าราชการ ภาค ก</strong><small>ความรู้ทั่วไป</small></span>
+          <span class="chip-menu">···</span>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span aria-hidden="true">✦</span>
+            <p>ค่อย ๆ อ่านทีละบท<br /><strong>คุณเข้าใกล้เป้าหมายทุกวัน</strong></p>
+          </div>
+          <div class="sync-status"><span class="pulse"></span> บันทึกอัตโนมัติในอุปกรณ์นี้</div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="gready-main">
+        <header class="topbar">
+          <div class="breadcrumb"><span>GREADY</span><b>/</b><strong id="breadcrumb-current">แผนอ่าน</strong></div>
+          <div class="top-actions"><span class="top-greeting">เริ่มจากก้าวเล็ก ๆ วันนี้ก็พอ ☀</span></div>
+        </header>
+
+        <section class="view-section active-view" id="view-plan" data-module="study-plan">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> เส้นทางสู่เป้าหมายของคุณ</div>
+              <h1>แผนอ่าน<span class="heading-period">.</span></h1>
+              <p class="page-intro">วางแผนให้พอดีกับชีวิต แล้วค่อย ๆ ไปให้ถึงวันสอบ</p>
+            </div>
+            <button class="button button-primary" id="open-plan-dialog" type="button"><span>＋</span> ปรับแผนอ่าน <kbd>↵</kbd></button>
+          </div>
+
+          <div class="hero-panel reveal-on-scroll">
+            <div class="hero-copy">
+              <div class="panel-kicker"><span class="tiny-square"></span> เป้าหมายของคุณ</div>
+              <h2>ค่อย ๆ อ่านทีละบท<br />แล้วไปให้ถึงวันสอบ</h2>
+              <p>ไม่ต้องอ่านทุกอย่างให้จบในวันเดียว เริ่มจากหัวข้อถัดไปก็พอ</p>
+              <div class="hero-metrics">
+                <div><strong id="days-remaining">60</strong><span>วันก่อนสอบ</span></div>
+                <div class="metric-divider"></div>
+                <div><strong id="hero-progress">25<span>%</span></strong><span>ความคืบหน้า</span></div>
+              </div>
+              <button class="button button-primary hero-cta" id="hero-plan-cta" type="button">ดูเป้าหมายสัปดาห์นี้ <span>→</span></button>
+            </div>
+            <div class="daily-goal-card">
+              <span class="goal-icon" aria-hidden="true">✦</span>
+              <span class="goal-label">ก้าวถัดไปของคุณ</span>
+              <h3 id="today-topic">อนุกรมและความสัมพันธ์</h3>
+              <p id="today-topic-meta">ความสามารถด้านการคิดคำนวณ · 2 ชม.</p>
+              <span class="goal-card-foot">ทำทีละนิด สม่ำเสมอคือเก่งขึ้น</span>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card reveal-on-scroll">
+              <div class="stat-label">อ่านไปแล้ว <span class="stat-icon cyan">✓</span></div>
+              <div class="stat-value" id="progress-value">3<span class="stat-total"> / 12</span></div>
+              <div class="stat-foot"><span class="mini-progress"><i id="progress-bar"></i></span><span id="progress-caption">25% เสร็จแล้ว</span></div>
+            </article>
+            <article class="stat-card reveal-on-scroll">
+              <div class="stat-label">เวลาอ่านรวมตามแผน <span class="stat-icon pink">◷</span></div>
+              <div class="stat-value" id="planned-hours-value">00<span class="stat-unit"> ชม.</span></div>
+              <div class="stat-foot"><span class="stat-note">ประมาณจากชั่วโมงของแต่ละหัวข้อ</span><span class="stat-tag">ปรับเองได้</span></div>
+            </article>
+            <article class="stat-card stat-priority reveal-on-scroll">
+              <div class="stat-label">หัวข้อแนะนำ <span class="stat-icon violet">✦</span></div>
+              <div class="stat-value priority-value"><span id="priority-topic">อนุกรมและความสัมพันธ์</span><span class="priority-score" id="priority-score">40%</span></div>
+              <div class="stat-foot"><span class="priority-indicator"></span><span class="stat-note" id="priority-reason">คะแนนต่ำสุด · แนะนำให้อ่านก่อน</span></div>
+              <button class="priority-cta hidden" id="priority-cta" type="button">ทำข้อสอบเพื่อรับคำแนะนำ <span>↗</span></button>
+            </article>
+          </div>
+
+          <div class="section-heading reveal-on-scroll" id="schedule-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> วางแผนให้พอดีกับเวลาของคุณ</div><h2>หัวข้ออ่านในแต่ละสัปดาห์</h2></div>
+            <div class="heading-controls"><span class="schedule-label"><span class="pulse"></span> แผนของคุณ</span><button class="text-button" type="button" id="jump-to-current">ไปสัปดาห์นี้ <span>↓</span></button></div>
+          </div>
+          <p class="schedule-explainer">จัดหัวข้อประมาณ 3 เรื่องต่อสัปดาห์ โดยสลับวิชาให้หลากหลาย ชั่วโมงเป็นเพียงเวลาประมาณ ไม่มีเพดานรวมต่อสัปดาห์ คุณเลือกแบ่งเวลาในแต่ละวันเองได้ เมื่ออ่านหัวข้อใหม่ครบแล้ว ใช้สัปดาห์ที่เหลือทบทวนและฝึกทำข้อสอบ</p>
+          <div class="schedule-list" id="schedule-list"></div>
+          <div class="plan-footer"><span class="footer-star">✦</span><span id="plan-guidance">ทุกหัวข้อที่อ่าน คืออีกก้าวที่พาคุณเข้าใกล้เป้าหมาย</span></div>
+        </section>
+
+        <section class="view-section" id="view-notes" data-module="notebook">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> พื้นที่เรียนรู้จากทุกข้อที่ทำ</div>
+              <h1>สมุดบันทึก<span class="heading-period">.</span></h1>
+              <p class="page-intro">รวมข้อที่เคยตอบผิดไว้ทบทวน พร้อมเฉลยและคำอธิบาย</p>
+            </div>
+            <button class="button button-primary" id="go-to-practice" type="button"><span>↗</span> ไปทำข้อสอบ</button>
+          </div>
+
+          <div class="notes-banner reveal-on-scroll">
+            <div class="notes-banner-content"><div class="panel-kicker"><span class="tiny-square"></span> เรียนรู้จากทุกครั้งที่ลอง</div><h2>ทุกข้อที่ผิด<br />พาคุณเข้าใกล้คำตอบที่ถูก</h2><p>กลับมาทบทวนได้เสมอ ไม่มีข้อไหนที่เสียเปล่า</p></div>
+            <div class="notes-counter"><span id="wrong-total">00</span><small>ข้อที่ตอบผิด<br />ทั้งหมด</small><div class="counter-frame"></div></div>
+            <div class="notes-banner-code"><span id="reviewed-summary">ทบทวนแล้ว 0 ข้อ</span> <span>✳</span></div>
+          </div>
+
+          <div class="notes-toolbar">
+            <label class="search-box"><span>⌕</span><input id="wrong-search" type="search" placeholder="ค้นหาโจทย์หรือหัวข้อ..." autocomplete="off" /><kbd>/</kbd></label>
+            <div class="filter-group" role="group" aria-label="กรองสถานะการทบทวน">
+              <button class="filter-button active" type="button" data-review-filter="ทั้งหมด" aria-pressed="true">ทั้งหมด <span id="wrong-count">00</span></button>
+              <button class="filter-button" type="button" data-review-filter="pending" aria-pressed="false">ยังไม่ได้ทบทวน <span id="pending-count">00</span></button>
+              <button class="filter-button" type="button" data-review-filter="reviewed" aria-pressed="false">ทบทวนแล้ว <span id="reviewed-count">00</span></button>
+            </div>
+          </div>
+          <div class="wrong-answers-grid" id="wrong-answers-grid"></div>
+          <div class="empty-state hidden" id="wrong-answers-empty"><span>▧</span><h3 id="wrong-empty-title">ยังไม่มีข้อที่ตอบผิด</h3><p id="wrong-empty-message">เมื่อทำข้อสอบ ระบบจะเก็บข้อที่ตอบผิดไว้ให้ทบทวนที่นี่</p><button class="text-button" id="wrong-empty-practice" type="button">ไปทำข้อสอบ ↗</button></div>
+          <div class="plan-footer"><span class="footer-star">✳</span><span>เก็บข้อผิดพลาดไว้ในอุปกรณ์นี้ เพื่อกลับมาทบทวนได้ทุกเมื่อ</span><span class="footer-code">ส่วนตัว / ในอุปกรณ์</span></div>
+        </section>
+
+      </main>
+    </div>
+
+    <dialog class="modal" id="plan-dialog">
+      <form class="modal-content" id="plan-form">
+        <button class="modal-close" type="button" data-close="plan-dialog" aria-label="ปิด">×</button>
+        <div class="eyebrow"><span class="eyebrow-line"></span> ตั้งค่าแผนอ่าน</div>
+        <h2>ปรับแผนอ่าน</h2><p class="modal-intro">เลือกวันสอบ วิชา และหัวข้อ พร้อมตั้งเวลาอ่านคร่าว ๆ ต่อหัวข้อ แล้วแบ่งเวลาในแต่ละวันตามที่สะดวก</p>
+        <label class="field-label" for="exam-date">วันสอบที่ตั้งใจ <span>วันสอบ</span></label>
+        <input class="field-input" id="exam-date" name="examDate" type="date" required />
+        <fieldset class="topic-picker">
+          <legend class="field-label">เลือกวิชาและหัวข้อที่ต้องการอ่าน</legend>
+          <label class="field-label" for="topic-subject-select">วิชา <span>เลือกวิชาเพื่อดูหัวข้อ</span></label>
+          <select class="field-input subject-select" id="topic-subject-select"></select>
+          <div class="topic-picker-actions">
+            <span id="selected-topic-count" aria-live="polite">เลือกแล้ว 0 หัวข้อ</span>
+            <span class="topic-picker-note">เลือกได้หลายวิชา · เปลี่ยนวิชาแล้วหัวข้อที่เลือกยังอยู่</span>
+            <button class="text-button" id="select-subject-topics" type="button">เลือกทั้งหมดในวิชานี้</button>
+            <button class="text-button" id="clear-subject-topics" type="button">ล้างวิชานี้</button>
+            <button class="text-button" id="clear-all-topics" type="button">ล้างทั้งหมด</button>
+          </div>
+          <div class="topic-options" id="topic-options"></div>
+          <div class="custom-topic-editor">
+            <strong>เพิ่มหัวข้อหรือวิชาเอง</strong>
+            <div class="custom-topic-fields">
+              <label class="sr-only" for="custom-topic-subject-select">เลือกวิชาสำหรับหัวข้อใหม่</label>
+              <select class="field-input" id="custom-topic-subject-select"></select>
+              <label class="sr-only" for="custom-subject-name">ชื่อวิชาใหม่</label>
+              <input class="field-input hidden" id="custom-subject-name" type="text" maxlength="60" placeholder="พิมพ์ชื่อวิชาใหม่" />
+              <label class="sr-only" for="custom-topic-title">ชื่อหัวข้อใหม่</label>
+              <input class="field-input" id="custom-topic-title" type="text" maxlength="100" placeholder="เช่น สมการและอสมการ" />
+              <label class="sr-only" for="custom-topic-hours">เวลาอ่านหัวข้อนี้เป็นชั่วโมง</label>
+              <input class="field-input" id="custom-topic-hours" type="number" min="0.5" max="40" step="0.5" value="2" />
+              <button class="button button-secondary" id="add-custom-topic" type="button">＋ เพิ่มหัวข้อ</button>
+            </div>
+            <p class="custom-topic-hint">หัวข้อใหม่จะถูกเลือกเข้าแผนทันที กำหนดชั่วโมงแยกได้ทุกหัวข้อ</p>
+          </div>
+        </fieldset>
+        <p class="form-error hidden" id="plan-error" role="alert"></p>
+        <button class="button button-primary modal-submit" type="submit">สร้างแผนและดูหัวข้อ <span>↗</span></button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
