@@ -133,7 +133,13 @@ h1 { margin: 10px 0 2px; font-size: clamp(33px, 4vw, 44px); font-weight: 500; le
 .week-info { align-self: stretch; display: flex; flex-direction: column; justify-content: center; border-right: 1px solid var(--line); }
 .week-number { color: var(--cyan); font: 9px var(--mono); letter-spacing: .08em; }
 .week-date { margin-top: 5px; color: #818ba8; font: 8px var(--mono); }
+.week-content { display: grid; min-width: 0; gap: 8px; }
 .week-tasks { display: grid; gap: 7px; }
+.week-topic-add { display: flex; gap: 7px; align-items: center; }
+.week-topic-add select { min-width: 0; min-height: 34px; flex: 1; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: rgba(255,255,255,.06); color: var(--text); font-size: 9px; }
+.week-topic-add select option { color: #263149; }
+.week-topic-add button { flex: 0 0 auto; }
+.week-topic-add button:disabled { color: #8a91a2; cursor: not-allowed; }
 .week-review { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 7px; color: #8791aa; }
 .week-review > span { color: var(--cyan); }
 .week-review strong { color: #d8def1; font-size: 10px; font-weight: 500; }
@@ -144,6 +150,8 @@ h1 { margin: 10px 0 2px; font-size: clamp(33px, 4vw, 44px); font-weight: 500; le
 .task-check:checked::after { position: absolute; top: -2px; left: 2px; color: #08111e; content: "✓"; font: 11px var(--mono); }
 .task-copy { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 5px 8px; min-width: 0; }
 .task-name { color: #e5e9f8; font-size: 11px; }
+.remove-week-topic { flex: 0 0 auto; padding: 0 4px; border: 0; background: transparent; color: #8994b0; font-size: 16px; line-height: 1; cursor: pointer; }
+.remove-week-topic:hover { color: #b94f5c; }
 .study-task.done .task-name { color: #77819d; text-decoration: line-through; }
 .task-subject { color: #8590ac; font-size: 9px; }
 .task-priority { padding: 2px 5px; border: 1px solid rgba(255,114,207,.29); color: #ff9bdc; font: 7px var(--mono); letter-spacing: .03em; }
@@ -384,6 +392,9 @@ body {
 .study-task.done .task-name { color: #8b94a8; }
 .task-subject { color: #79839a; }
 .week-load-top strong { color: #46516a; }
+.week-topic-add select { border-color: #e4e8e8; background: #fff; color: #536c77; font-size: 12px; }
+.week-topic-add button { color: #347baa; font-size: 12px; }
+.remove-week-topic { color: #87939a; }
 .week-review { border-color: #d8e5e5; background: #f6faf9; color: #687b83; }
 .week-review > span { color: #347baa; }
 .week-review strong { color: #465a68; }
