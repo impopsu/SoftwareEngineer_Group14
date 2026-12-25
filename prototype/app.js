@@ -3,8 +3,6 @@ const STORAGE_KEYS = {
   completed: "gready-completed-topics",
   wrongAnswers: "gready-wrong-answers",
 };
-const TOPICS_PER_WEEK = 3;
-
 const defaultTopics = [
   { id: "series", title: "อนุกรมและความสัมพันธ์", subject: "ความสามารถด้านการคิดคำนวณ", score: 40, hours: 2 },
   { id: "english", title: "อ่านจับใจความ", subject: "ภาษาอังกฤษ", score: 80, hours: 2 },
@@ -213,10 +211,12 @@ function getPrioritizedTopics(targetPlan = plan) {
 
 function distributeTopics(topics, weeks) {
   const assignments = weeks.map((week) => ({ ...week, topicIds: [...week.topicIds] }));
+  if (assignments.length === 0) return topics.length === 0 ? assignments : null;
   for (const [index, topic] of topics.entries()) {
-    const weekIndex = Math.min(Math.floor(index / TOPICS_PER_WEEK), assignments.length - 1);
+    const weekIndex = topics.length === 1
+      ? 0
+      : Math.round(index * (assignments.length - 1) / (topics.length - 1));
     const week = assignments[weekIndex];
-    if (!week) return null;
     week.topicIds.push(topic.id);
     week.hours += topic.hours;
   }
@@ -236,7 +236,7 @@ function createSchedule(targetPlan, startDateValue = isoDate(today)) {
     hours: 0,
   }));
   const schedule = distributeTopics(getPrioritizedTopics(targetPlan), weeks);
-  return schedule?.filter((week) => week.topicIds.length > 0) || null;
+  return schedule;
 }
 
 function rescheduleUpcomingTopics(targetPlan = plan) {
@@ -257,8 +257,7 @@ function rescheduleUpcomingTopics(targetPlan = plan) {
   const pendingTopics = getPrioritizedTopics(targetPlan).filter((topic) => !fixedTopicIds.has(topic.id));
   const rescheduledWeeks = distributeTopics(pendingTopics, fixedWeeks);
   if (!rescheduledWeeks) return null;
-  return [...pastWeeks, ...rescheduledWeeks]
-    .filter((week) => week.topicIds.length > 0)
+  return [...pastWeeks.filter((week) => week.topicIds.length > 0), ...rescheduledWeeks]
     .sort((left, right) => left.week - right.week);
 }
 
@@ -287,7 +286,9 @@ function hasCompleteSchedule(targetPlan) {
 
 function dateRange(start, end) {
   const format = (date) => date.toLocaleDateString("th-TH", { day: "numeric", month: "short" });
-  return `${format(start)} — ${format(end)}`;
+  const year = end.getFullYear();
+  const startYear = start.getFullYear() === year ? "" : ` ${start.getFullYear()}`;
+  return `${format(start)}${startYear} — ${format(end)} ${year}`;
 }
 
 function renderPlan() {
@@ -340,6 +341,7 @@ function renderPlan() {
   }
   list.innerHTML = schedule.map((week) => {
     const isCurrentWeek = week.week === currentWeek?.week;
+    const isReviewWeek = week.tasks.length === 0;
     const tasks = week.tasks.map((topic) => {
       const isDone = completed.has(topic.id);
       const isPriority = topic.id === priorityTopic?.id;
@@ -350,13 +352,16 @@ function renderPlan() {
         <span class="task-duration">${topic.hours} ชม.</span>
       </label>`;
     }).join("");
+    const reviewNote = '<div class="week-review"><span aria-hidden="true">✦</span><div><strong>สัปดาห์ทบทวน</strong><p>ทบทวนหัวข้อที่อ่านแล้ว หรือฝึกทำข้อสอบก่อนวันสอบ</p></div></div>';
     return `<article class="week-card ${hasRenderedPlan ? "" : "reveal-on-scroll"} ${isCurrentWeek ? "current-week" : ""}" id="${isCurrentWeek ? "current-week" : ""}">
       <div class="week-info"><span class="week-number">สัปดาห์ที่ ${week.week}${isCurrentWeek ? " / ปัจจุบัน" : ""}</span><span class="week-date">${dateRange(week.start, week.end)}</span></div>
-      <div class="week-tasks">${tasks}</div>
+      <div class="week-tasks">${tasks || reviewNote}</div>
       <div class="week-load">
-        <div class="week-load-top"><span>หัวข้อในแผน</span><strong>${week.tasks.length} เรื่อง</strong></div>
-        <div class="week-load-goal">เวลาอ่านรวมประมาณ ${formatHours(week.hours)} ชม.</div>
-        <div class="week-load-remaining">แบ่งเวลาอ่านเองได้ตามวันที่ว่าง</div>
+        ${isReviewWeek
+          ? '<div class="week-load-top"><span>ช่วงเตรียมสอบ</span><strong>ทบทวน</strong></div><div class="week-load-goal">ใช้เวลาตามที่สะดวก</div><div class="week-load-remaining">ไม่มีหัวข้อใหม่ที่ต้องอ่าน</div>'
+          : `<div class="week-load-top"><span>หัวข้อในแผน</span><strong>${week.tasks.length} เรื่อง</strong></div>
+            <div class="week-load-goal">เวลาอ่านรวมประมาณ ${formatHours(week.hours)} ชม.</div>
+            <div class="week-load-remaining">แบ่งเวลาอ่านเองได้ตามวันที่ว่าง</div>`}
       </div>
     </article>`;
   }).join("");
@@ -705,7 +710,7 @@ $("#plan-form").addEventListener("submit", (event) => {
     topicHours: Object.fromEntries(selectedTopicIds.map((topicId) =>
       [topicId, draftTopicHours.get(topicId)])),
     customTopics: [...draftCustomTopics],
-    scheduleVersion: 2,
+    scheduleVersion: 3,
   };
   const schedule = createSchedule(newPlan, createdAt);
   if (!schedule) {
@@ -847,10 +852,10 @@ window.addEventListener("gready:scores-updated", (event) => {
 });
 
 
-if (!hasCompleteSchedule(plan) || plan.scheduleVersion !== 2) {
+if (!hasCompleteSchedule(plan) || plan.scheduleVersion !== 3) {
   const createdAt = isoDate(today);
   const schedule = createSchedule(plan, createdAt);
-  plan = { ...plan, createdAt, schedule: schedule || [], scheduleVersion: 2 };
+  plan = { ...plan, createdAt, schedule: schedule || [], scheduleVersion: 3 };
   delete plan.weeklyHours;
   writeStorage(STORAGE_KEYS.plan, plan);
 }
