@@ -693,6 +693,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   .empty-state h3 { color: #344b59; font-size: 18px; font-weight: 500; }
   .empty-state p { color: #697b81; font-size: 14px; }
   .modal { border-color: #e7dcc8; border-radius: 16px; background: #fffdf8; color: #344b59; box-shadow: 0 22px 70px rgba(63,60,48,.2); }
+  #plan-dialog { width: min(760px, calc(100% - 28px)); }
   .modal::backdrop { background: rgba(41,62,80,.35); }
   .modal-close { border-color: #e7dfd2; border-radius: 8px; color: #647881; }
   .modal h2 { font-size: 26px; font-weight: 600; }
@@ -701,38 +702,50 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   .field-label span { font: 11px var(--sans); }
   .field-input { min-height: 44px; border-color: #e6ddcd; border-radius: 8px; background: #fff; color: #344b59; font-size: 14px; }
   .number-input button { border-color: #e6ddcd; border-radius: 8px; background: #eef5f8; color: #347baa; }
-  .topic-picker { min-width: 0; margin: 18px 0 0; padding: 0; border: 0; }
-  .topic-picker legend { width: 100%; margin-bottom: 9px; }
-  .topic-picker > .field-label { margin-top: 10px; }
-  .subject-select { margin-bottom: 12px; }
-  .topic-picker-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 15px; margin: 0 0 9px; color: #687b83; font-size: 12px; }
-  .topic-picker-note { flex: 1 1 100%; color: #718087; font-size: 11px; }
-  .topic-picker-actions .text-button { min-height: 32px; padding: 3px 0; }
-  .topic-options { display: grid; max-height: 250px; gap: 7px; overflow-y: auto; padding: 2px 3px 5px 0; }
-  .topic-option { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr) 106px auto; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid #e8e1d5; border-radius: 9px; background: #fff; }
-  .topic-option.is-selected { border-color: #b9d3e0; background: #eff6f8; }
-  .topic-option-main { display: flex; min-width: 0; align-items: center; gap: 9px; cursor: pointer; }
-  .topic-option-main input { width: 17px; height: 17px; flex: 0 0 17px; margin: 0; accent-color: #4383a8; }
-  .topic-option-copy { display: grid; min-width: 0; gap: 2px; }
-  .topic-option-copy strong { overflow: hidden; color: #344b59; font-size: 12px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
-  .topic-option-copy small { overflow: hidden; color: #718087; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-  .topic-hours-control { display: flex; align-items: center; gap: 5px; color: #718087; font-size: 11px; }
-  .topic-hours-control input { width: 72px; min-height: 34px; padding: 5px; border: 1px solid #e6ddcd; border-radius: 7px; background: #fff; color: #344b59; font: inherit; text-align: center; }
   .remove-topic-button { width: 28px; height: 28px; border: 0; border-radius: 7px; background: #fff1e8; color: #a4574d; font-size: 18px; cursor: pointer; }
   .remove-topic-button:hover { background: #f9dfd3; }
-  .topic-options-empty { margin: 0; padding: 14px; border: 1px dashed #e6ddcd; border-radius: 8px; color: #718087; font-size: 12px; text-align: center; }
-  .custom-topic-editor { margin-top: 14px; padding: 13px; border: 1px solid #eee3d1; border-radius: 10px; background: #fff9ee; }
-  .custom-topic-editor > strong { display: block; margin-bottom: 9px; color: #425761; font-size: 13px; font-weight: 500; }
-  .custom-topic-fields { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) 90px auto; gap: 7px; }
+  .weekly-plan-editor { min-width: 0; margin: 17px 0 0; padding: 0; border: 0; }
+  .weekly-plan-editor legend { width: 100%; margin-bottom: 3px; }
+  .weekly-plan-hint { margin: 0 0 11px; color: #718087; font-size: 11px; line-height: 1.6; }
+  .weekly-assignment-list { display: grid; gap: 10px; }
+  .weekly-plan-nav { display: grid; grid-template-columns: 42px minmax(0, 1fr) 42px; gap: 8px; }
+  .weekly-plan-nav .field-input { min-width: 0; min-height: 42px; }
+  .week-nav-button { border: 1px solid #bfd5e2; border-radius: 8px; background: #eef6fa; color: #356f95; font-size: 22px; cursor: pointer; }
+  .week-nav-button:disabled { opacity: .45; cursor: default; }
+  .weekly-plan-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #718087; font-size: 11px; }
+  .weekly-plan-actions .button { min-height: 36px; padding: 0 10px; font-size: 11px; }
+  .weekly-assignment-week { min-width: 0; padding: 12px; border: 1px solid #e8e1d5; border-radius: 9px; background: #fff; }
+  .weekly-assignment-week-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #eee7dc; }
+  .weekly-assignment-week-head strong { flex: 0 0 auto; color: #347baa; font-size: 12px; font-weight: 600; }
+  .weekly-assignment-week-head > span { color: #718087; font-size: 10px; text-align: right; }
+  .weekly-assignment-items { display: grid; gap: 6px; padding: 8px 2px; }
+  .weekly-assignment { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 10px; }
+  .weekly-assignment > span { display: grid; min-width: 0; gap: 2px; }
+  .weekly-assignment strong { overflow: hidden; color: #344b59; font-size: 12px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+  .weekly-assignment small { color: #718087; font-size: 10px; }
+  .weekly-assignment-empty { margin: 0; padding: 6px 2px; color: #718087; font-size: 11px; }
+  .weekly-topic-picker { padding: 12px; border: 1px solid #e8e1d5; border-radius: 9px; background: #fff; }
+  .weekly-topic-picker h3 { margin: 0 0 9px; color: #425761; font-size: 13px; font-weight: 600; }
+  .weekly-topic-filters { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 8px; }
+  .weekly-topic-filters label { display: grid; min-width: 0; gap: 4px; color: #718087; font-size: 10px; }
+  .weekly-topic-filters .field-input { min-width: 0; min-height: 38px; padding: 6px 8px; font-size: 12px; }
+  .weekly-topic-results { display: grid; max-height: 205px; gap: 6px; overflow-y: auto; margin-top: 8px; }
+  .weekly-topic-result { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 7px; padding: 7px; border: 1px solid #eee7dc; border-radius: 8px; background: #fffdf8; }
+  .weekly-topic-copy { display: grid; min-width: 0; gap: 2px; }
+  .weekly-topic-copy strong { overflow: hidden; color: #344b59; font-size: 11px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+  .weekly-topic-copy small { color: #718087; font-size: 10px; }
+  .weekly-topic-hours { display: flex; align-items: center; gap: 4px; color: #718087; font-size: 10px; white-space: nowrap; }
+  .weekly-topic-hours input { width: 54px; min-height: 33px; padding: 4px; border: 1px solid #e6ddcd; border-radius: 6px; background: #fff; color: #344b59; font: inherit; text-align: center; }
+  .weekly-topic-result .button { min-height: 33px; padding: 0 9px; font-size: 11px; }
+  .custom-topic-editor { margin-top: 10px; padding: 10px; border: 1px solid #eee3d1; border-radius: 9px; background: #fff9ee; }
+  .custom-topic-editor summary { color: #356f95; font-size: 12px; cursor: pointer; }
+  .custom-topic-fields { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) 80px auto; gap: 7px; margin-top: 10px; }
   .custom-topic-fields:has(#custom-subject-name:not(.hidden)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .custom-topic-fields .field-input { min-width: 0; min-height: 40px; padding: 7px 9px; font-size: 12px; }
   .custom-topic-fields .button { min-height: 40px; padding: 0 11px; font-size: 12px; white-space: nowrap; }
   .custom-topic-fields:has(#custom-subject-name:not(.hidden)) .button { grid-column: 1 / -1; }
-  .custom-topic-hint { margin: 8px 0 0; color: #718087; font-size: 11px; line-height: 1.6; }
-  .custom-topic-list { display: grid; gap: 5px; margin: 9px 0 0; padding: 0; list-style: none; }
-  .custom-topic-list:empty { display: none; }
-  .custom-topic-list li { display: flex; align-items: center; justify-content: space-between; gap: 9px; color: #536c77; font-size: 11px; }
-  .custom-topic-list .text-button { flex: 0 0 auto; font-size: 11px; }
+  .plan-dialog-actions { position: sticky; z-index: 2; bottom: 0; display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); gap: 8px; margin: 16px -30px -30px; padding: 12px 30px 20px; background: linear-gradient(180deg, rgba(255,253,248,.88), #fffdf8 22%); }
+  .plan-dialog-actions .modal-submit { width: auto; margin: 0; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
   .form-error { color: #a4574d; }
   .toast { border-color: #d5e4e9; border-radius: 10px; background: #fffdf8; color: #344b59; box-shadow: 0 8px 24px rgba(53,68,54,.14); }
@@ -793,11 +806,16 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
     .wrong-answer-footer { align-items: flex-start; flex-direction: column; }
     .review-toggle { width: 100%; }
     .modal-content { padding: 24px 19px; }
-    .topic-options { max-height: 235px; }
-    .topic-option { grid-template-columns: minmax(0, 1fr) 95px auto; }
-    .topic-hours-control input { width: 64px; }
+    .weekly-topic-result { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+    .weekly-topic-hours { grid-column: 2; }
+    .weekly-topic-result .button { grid-column: 3; }
+    .weekly-topic-result .remove-topic-button { grid-column: 4; justify-self: end; }
     .custom-topic-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .custom-topic-fields .button { grid-column: 1 / -1; }
+    .weekly-assignment-week-head { align-items: flex-start; flex-direction: column; gap: 3px; }
+    .weekly-assignment-week-head > span { text-align: left; }
+    .weekly-plan-actions { align-items: flex-start; flex-direction: column; }
+    .plan-dialog-actions { margin-right: -19px; margin-left: -19px; padding-right: 19px; padding-left: 19px; }
   }
 
   html { scroll-behavior: smooth; }

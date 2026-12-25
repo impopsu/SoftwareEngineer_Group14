@@ -56,7 +56,7 @@
             <div>
               <div class="eyebrow"><span class="eyebrow-line"></span> เส้นทางสู่เป้าหมายของคุณ</div>
               <h1>แผนอ่าน<span class="heading-period">.</span></h1>
-              <p class="page-intro">วางแผนให้พอดีกับชีวิต แล้วค่อย ๆ ไปให้ถึงวันสอบ</p>
+              <p class="page-intro">จัดแผนอ่านตามเวลาที่คุณมี แล้วค่อย ๆ ทำทีละสัปดาห์</p>
             </div>
             <button class="button button-primary" id="open-plan-dialog" type="button"><span>＋</span> ปรับแผนอ่าน <kbd>↵</kbd></button>
           </div>
@@ -64,10 +64,10 @@
           <div class="hero-panel reveal-on-scroll">
             <div class="hero-copy">
               <div class="panel-kicker"><span class="tiny-square"></span> เป้าหมายของคุณ</div>
-              <h2>ค่อย ๆ อ่านทีละบท<br />แล้วไปให้ถึงวันสอบ</h2>
+              <h2>ค่อย ๆ อ่านทีละบท<br />ตามจังหวะของคุณ</h2>
               <p>ไม่ต้องอ่านทุกอย่างให้จบในวันเดียว เริ่มจากหัวข้อถัดไปก็พอ</p>
               <div class="hero-metrics">
-                <div><strong id="days-remaining">60</strong><span>วันก่อนสอบ</span></div>
+                <div><strong id="planned-week-count">1</strong><span>สัปดาห์ในแผน</span></div>
                 <div class="metric-divider"></div>
                 <div><strong id="hero-progress">25<span>%</span></strong><span>ความคืบหน้า</span></div>
               </div>
@@ -105,7 +105,7 @@
             <div><div class="eyebrow"><span class="eyebrow-line"></span> วางแผนให้พอดีกับเวลาของคุณ</div><h2>หัวข้ออ่านในแต่ละสัปดาห์</h2></div>
             <div class="heading-controls"><span class="schedule-label"><span class="pulse"></span> แผนของคุณ</span><button class="text-button" type="button" id="jump-to-current">ไปสัปดาห์นี้ <span>↓</span></button></div>
           </div>
-          <p class="schedule-explainer">กระจายหัวข้อที่เลือกให้ครอบคลุมช่วงเวลาจนถึงวันสอบ โดยสลับวิชาให้หลากหลาย ชั่วโมงเป็นเพียงเวลาประมาณ ไม่มีเพดานรวมต่อสัปดาห์ คุณเลือกแบ่งเวลาในแต่ละวันเองได้ สัปดาห์ที่ไม่มีหัวข้อใหม่จะแสดงเป็นช่วงทบทวน</p>
+          <p class="schedule-explainer">แต่ละสัปดาห์เพิ่มหัวข้อได้ตามต้องการ รวมถึงเลือกหัวข้อเดิมซ้ำได้ คุณกำหนดเวลาอ่านเองตามวันที่สะดวก โดยไม่มีเพดานชั่วโมงต่อสัปดาห์</p>
           <div class="schedule-list" id="schedule-list"></div>
           <div class="plan-footer"><span class="footer-star">✦</span><span id="plan-guidance">ทุกหัวข้อที่อ่าน คืออีกก้าวที่พาคุณเข้าใกล้เป้าหมาย</span></div>
         </section>
@@ -146,39 +146,17 @@
       <form class="modal-content" id="plan-form">
         <button class="modal-close" type="button" data-close="plan-dialog" aria-label="ปิด">×</button>
         <div class="eyebrow"><span class="eyebrow-line"></span> ตั้งค่าแผนอ่าน</div>
-        <h2>ปรับแผนอ่าน</h2><p class="modal-intro">เลือกวันสอบ วิชา และหัวข้อ พร้อมตั้งเวลาอ่านคร่าว ๆ ต่อหัวข้อ แล้วแบ่งเวลาในแต่ละวันตามที่สะดวก</p>
-        <label class="field-label" for="exam-date">วันสอบที่ตั้งใจ <span>วันสอบ</span></label>
-        <input class="field-input" id="exam-date" name="examDate" type="date" required />
-        <fieldset class="topic-picker">
-          <legend class="field-label">เลือกวิชาและหัวข้อที่ต้องการอ่าน</legend>
-          <label class="field-label" for="topic-subject-select">วิชา <span>เลือกวิชาเพื่อดูหัวข้อ</span></label>
-          <select class="field-input subject-select" id="topic-subject-select"></select>
-          <div class="topic-picker-actions">
-            <span id="selected-topic-count" aria-live="polite">เลือกแล้ว 0 หัวข้อ</span>
-            <span class="topic-picker-note">เลือกได้หลายวิชา · เปลี่ยนวิชาแล้วหัวข้อที่เลือกยังอยู่</span>
-            <button class="text-button" id="select-subject-topics" type="button">เลือกทั้งหมดในวิชานี้</button>
-            <button class="text-button" id="clear-subject-topics" type="button">ล้างวิชานี้</button>
-            <button class="text-button" id="clear-all-topics" type="button">ล้างทั้งหมด</button>
-          </div>
-          <div class="topic-options" id="topic-options"></div>
-          <div class="custom-topic-editor">
-            <strong>เพิ่มหัวข้อหรือวิชาเอง</strong>
-            <div class="custom-topic-fields">
-              <label class="sr-only" for="custom-topic-subject-select">เลือกวิชาสำหรับหัวข้อใหม่</label>
-              <select class="field-input" id="custom-topic-subject-select"></select>
-              <label class="sr-only" for="custom-subject-name">ชื่อวิชาใหม่</label>
-              <input class="field-input hidden" id="custom-subject-name" type="text" maxlength="60" placeholder="พิมพ์ชื่อวิชาใหม่" />
-              <label class="sr-only" for="custom-topic-title">ชื่อหัวข้อใหม่</label>
-              <input class="field-input" id="custom-topic-title" type="text" maxlength="100" placeholder="เช่น สมการและอสมการ" />
-              <label class="sr-only" for="custom-topic-hours">เวลาอ่านหัวข้อนี้เป็นชั่วโมง</label>
-              <input class="field-input" id="custom-topic-hours" type="number" min="0.5" max="40" step="0.5" value="2" />
-              <button class="button button-secondary" id="add-custom-topic" type="button">＋ เพิ่มหัวข้อ</button>
-            </div>
-            <p class="custom-topic-hint">หัวข้อใหม่จะถูกเลือกเข้าแผนทันที กำหนดชั่วโมงแยกได้ทุกหัวข้อ</p>
-          </div>
+        <h2>ปรับแผนอ่าน</h2><p class="modal-intro">เลือกสัปดาห์ แล้วเพิ่มหัวข้อที่ต้องการอ่านลงไปได้เลย เพิ่มสัปดาห์เองได้เมื่อพร้อมวางแผนต่อ</p>
+        <fieldset class="weekly-plan-editor">
+          <legend class="field-label">หัวข้อรายสัปดาห์</legend>
+          <p class="weekly-plan-hint">เพิ่มได้ไม่จำกัด เวลาต่อครั้งของหัวข้อเดียวกันใช้เหมือนกันทุกสัปดาห์ และไม่มีเพดานชั่วโมงต่อสัปดาห์</p>
+          <div class="weekly-assignment-list" id="weekly-assignment-editor"></div>
         </fieldset>
         <p class="form-error hidden" id="plan-error" role="alert"></p>
-        <button class="button button-primary modal-submit" type="submit">สร้างแผนและดูหัวข้อ <span>↗</span></button>
+        <div class="plan-dialog-actions">
+          <button class="button button-secondary" type="button" data-close="plan-dialog">ยกเลิก</button>
+          <button class="button button-primary modal-submit" type="submit">บันทึกแผน <span>↗</span></button>
+        </div>
       </form>
     </dialog>
 
