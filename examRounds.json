@@ -1,0 +1,87 @@
+{
+"updatedAt": "2027-01-02",
+"defaultExamDate": "2027-02-16T00:00:00+07:00",
+"steps": [
+{
+"id": "step-1",
+"order": 1,
+"title": "ตรวจสอบคุณสมบัติและศึกษาวิชาที่สอบ",
+"period": "ตามประกาศของแต่ละรอบ",
+"officialUrl": "https://www.ocsc.go.th",
+"pdfUrl": "https://job3.ocsc.go.th/",
+"defaultDone": true
+},
+{
+"id": "step-2",
+"order": 2,
+"title": "เปิดรับสมัคร ภาค ก รอบ e-Exam",
+"period": "ติดตามปฏิทิน ก.พ. ของแต่ละปี",
+"officialUrl": "https://www.ocsc.go.th",
+"pdfUrl": "https://job3.ocsc.go.th/",
+"defaultDone": false
+},
+{
+"id": "step-3",
+"order": 3,
+"title": "ประกาศรายชื่อผู้มีสิทธิสอบและสถานที่สอบ",
+"period": "ตามประกาศของแต่ละรอบ",
+"officialUrl": "https://www.ocsc.go.th",
+"pdfUrl": "https://job3.ocsc.go.th/",
+"defaultDone": false
+},
+{
+"id": "step-4",
+"order": 4,
+"title": "วันสอบจริง",
+"period": "TARGET_DATE",
+"officialUrl": "https://www.ocsc.go.th",
+"pdfUrl": "https://job3.ocsc.go.th/",
+"defaultDone": false
+},
+{
+"id": "step-5",
+"order": 5,
+"title": "ประกาศผลสอบและขอหนังสือรับรอง",
+"period": "ตามประกาศของแต่ละรอบ",
+"officialUrl": "https://www.ocsc.go.th",
+"pdfUrl": "https://job3.ocsc.go.th/",
+"defaultDone": false
+}
+],
+"parts": [
+{
+"id": "part-a",
+"title": "ภาค ก",
+"qualification": "ตามประกาศของแต่ละรอบ (วุฒิตามที่ ก.พ. กำหนด)",
+"fee": "ตามประกาศของแต่ละรอบ",
+"url": "https://job3.ocsc.go.th/",
+"agencies": []
+},
+{
+"id": "part-b",
+"title": "ภาค ข",
+"qualification": "ตามประกาศของแต่ละหน่วยงาน",
+"fee": "ตามประกาศของแต่ละหน่วยงาน",
+"url": "https://job.ocsc.go.th/portal",
+"agencies": [
+{
+"name": "เลือกหน่วยงานเพื่อดูประกาศ",
+"url": "https://job.ocsc.go.th/portal"
+}
+]
+},
+{
+"id": "part-c",
+"title": "ภาค ค",
+"qualification": "ตามประกาศของแต่ละหน่วยงาน",
+"fee": "ตามประกาศของแต่ละหน่วยงาน",
+"url": "https://job.ocsc.go.th/portal",
+"agencies": [
+{
+"name": "เลือกหน่วยงานเพื่อดูประกาศ",
+"url": "https://job.ocsc.go.th/portal"
+}
+]
+}
+]
+}
