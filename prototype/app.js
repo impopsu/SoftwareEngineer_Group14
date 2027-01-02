@@ -1129,5 +1129,6 @@ migrateCompletedTopicStatuses();
 
 renderPlan();
 renderWrongAnswers();
+if (new URLSearchParams(location.search).get("view") === "notes") switchView("notes");
 observeRevealElements();
 updateReadingProgress();
